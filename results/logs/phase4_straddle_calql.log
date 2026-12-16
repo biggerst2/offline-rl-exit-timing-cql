@@ -1,0 +1,439 @@
+2026-02-27 23:38:19,752 phase4_rl INFO Phase 4 RL — step=all, device=cuda
+2026-02-27 23:38:19,752 phase4_rl INFO State dim=60, Actions=4
+2026-02-27 23:38:19,752 phase4_rl INFO Loading pre-computed data...
+2026-02-27 23:38:21,302 phase4_rl INFO Common days: 85 (20251027..20260224)
+2026-02-27 23:38:21,302 phase4_rl INFO Train: 51 days (20251027..20260107)
+2026-02-27 23:38:21,302 phase4_rl INFO OOS:   34 days (20260108..20260224)
+2026-02-27 23:38:21,302 phase4_rl INFO ============================================================
+2026-02-27 23:38:21,302 phase4_rl INFO STEP 1: Collect Offline Trajectories
+2026-02-27 23:38:21,302 phase4_rl INFO ============================================================
+2026-02-27 23:38:29,375 phase4_rl INFO   Day 10/51: 20251107 — 84 trajectories, 735 transitions
+2026-02-27 23:38:38,239 phase4_rl INFO   Day 20/51: 20251121 — 76 trajectories, 665 transitions
+2026-02-27 23:38:45,584 phase4_rl INFO   Day 30/51: 20251205 — 48 trajectories, 420 transitions
+2026-02-27 23:38:55,147 phase4_rl INFO   Day 40/51: 20251219 — 48 trajectories, 312 transitions
+2026-02-27 23:39:01,952 phase4_rl INFO   Day 50/51: 20260106 — 72 trajectories, 630 transitions
+2026-02-27 23:39:02,709 phase4_rl INFO 
+Collection complete:
+2026-02-27 23:39:02,710 phase4_rl INFO   3608 trajectories, 29464 transitions
+2026-02-27 23:39:02,710 phase4_rl INFO   Skipped 0 days (missing data)
+2026-02-27 23:39:02,713 phase4_rl INFO   PnL stats: mean=301.77 std=960.47 min=-77.75 max=9031.25
+2026-02-27 23:39:03,023 phase4_rl INFO   Saved to results/straddle/rl_trajectories.npz
+2026-02-27 23:39:03,033 phase4_rl INFO ============================================================
+2026-02-27 23:39:03,033 phase4_rl INFO STEP 2: Train Cal-QL Agent
+2026-02-27 23:39:03,033 phase4_rl INFO ============================================================
+2026-02-27 23:39:03,069 phase4_rl INFO Loaded 29464 transitions
+2026-02-27 23:39:03,069 phase4_rl INFO   State dim: 60
+2026-02-27 23:39:03,069 phase4_rl INFO   Action distribution: [27426  2038     0     0]
+2026-02-27 23:39:03,070 phase4_rl INFO   Reward stats: mean=3.6953 std=35.0358
+2026-02-27 23:39:03,281 nq_straddle.calql INFO ReplayBuffer finalized: 29,464 transitions
+2026-02-27 23:39:03,981 phase4_rl INFO 
+Training Cal-QL: 50 epochs, batch=2048, device=cuda
+2026-02-27 23:39:04,500 nq_straddle.calql INFO   Epoch 5/50: td=778.2266 cql=11.7564 q1=3.658
+2026-02-27 23:39:04,701 nq_straddle.calql INFO   Epoch 10/50: td=398.4942 cql=14.0239 q1=7.772
+2026-02-27 23:39:04,904 nq_straddle.calql INFO   Epoch 15/50: td=669.2353 cql=10.0861 q1=11.324
+2026-02-27 23:39:05,097 nq_straddle.calql INFO   Epoch 20/50: td=778.0720 cql=7.8114 q1=14.224
+2026-02-27 23:39:05,294 nq_straddle.calql INFO   Epoch 25/50: td=853.0375 cql=5.8573 q1=16.720
+2026-02-27 23:39:05,491 nq_straddle.calql INFO   Epoch 30/50: td=1208.4357 cql=4.2920 q1=18.855
+2026-02-27 23:39:05,698 nq_straddle.calql INFO   Epoch 35/50: td=1453.4859 cql=3.3352 q1=21.027
+2026-02-27 23:39:05,918 nq_straddle.calql INFO   Epoch 40/50: td=1690.3169 cql=2.5617 q1=21.959
+2026-02-27 23:39:06,145 nq_straddle.calql INFO   Epoch 45/50: td=1215.9802 cql=2.0221 q1=23.003
+2026-02-27 23:39:06,359 nq_straddle.calql INFO   Epoch 50/50: td=1497.7870 cql=1.6503 q1=23.790
+2026-02-27 23:39:06,360 phase4_rl INFO Training complete in 2.4s
+2026-02-27 23:39:06,360 phase4_rl INFO   Final: td=1497.7870 cql=1.6503 q1=23.790 q2=23.853
+2026-02-27 23:39:06,366 phase4_rl INFO   Checkpoint saved: checkpoints/straddle_rl/calql_20260227_233906.pt
+2026-02-27 23:39:06,372 phase4_rl INFO ============================================================
+2026-02-27 23:39:06,372 phase4_rl INFO STEP 3: Evaluate RL vs Baseline on OOS
+2026-02-27 23:39:06,372 phase4_rl INFO ============================================================
+2026-02-27 23:39:06,382 phase4_rl INFO Loaded checkpoint: checkpoints/straddle_rl/calql_latest.pt
+2026-02-27 23:39:11,876 phase4_rl INFO   Day 5/34: 20260114 — RL: 21 trades, PnL=-115.8 | Baseline: 21 trades, PnL=-68.9
+2026-02-27 23:39:17,656 phase4_rl INFO   Day 10/34: 20260121 — RL: 21 trades, PnL=-134.8 | Baseline: 21 trades, PnL=-63.0
+2026-02-27 23:39:22,192 phase4_rl INFO   Day 15/34: 20260128 — RL: 17 trades, PnL=16714.2 | Baseline: 17 trades, PnL=206.9
+2026-02-27 23:39:27,054 phase4_rl INFO   Day 20/34: 20260204 — RL: 21 trades, PnL=-198.8 | Baseline: 21 trades, PnL=-41.5
+2026-02-27 23:39:32,601 phase4_rl INFO   Day 25/34: 20260211 — RL: 19 trades, PnL=-36.2 | Baseline: 19 trades, PnL=-57.8
+2026-02-27 23:39:38,038 phase4_rl INFO   Day 30/34: 20260218 — RL: 18 trades, PnL=2830.5 | Baseline: 18 trades, PnL=92.8
+2026-02-27 23:39:42,427 phase4_rl INFO 
+============================================================
+2026-02-27 23:39:42,427 phase4_rl INFO OOS RESULTS COMPARISON
+2026-02-27 23:39:42,427 phase4_rl INFO ============================================================
+2026-02-27 23:39:42,427 phase4_rl INFO 
+--- RL_CalQL ---
+2026-02-27 23:39:42,427 phase4_rl INFO   Trades: 596 (17.5/day)
+2026-02-27 23:39:42,427 phase4_rl INFO   Total PnL: 92808.0 ticks
+2026-02-27 23:39:42,427 phase4_rl INFO   Avg PnL: 155.718 ticks
+2026-02-27 23:39:42,427 phase4_rl INFO   Win rate: 22.1%
+2026-02-27 23:39:42,427 phase4_rl INFO   Profit Factor: 31.459
+2026-02-27 23:39:42,427 phase4_rl INFO   Daily Sharpe: 0.387
+2026-02-27 23:39:42,427 phase4_rl INFO   Annual Sharpe: 6.15
+2026-02-27 23:39:42,427 phase4_rl INFO   Avg hold: 20.6s
+2026-02-27 23:39:42,427 phase4_rl INFO 
+--- Fixed_Bracket ---
+2026-02-27 23:39:42,427 phase4_rl INFO   Trades: 596 (17.5/day)
+2026-02-27 23:39:42,427 phase4_rl INFO   Total PnL: 549.9 ticks
+2026-02-27 23:39:42,427 phase4_rl INFO   Avg PnL: 0.923 ticks
+2026-02-27 23:39:42,427 phase4_rl INFO   Win rate: 41.4%
+2026-02-27 23:39:42,428 phase4_rl INFO   Profit Factor: 1.330
+2026-02-27 23:39:42,428 phase4_rl INFO   Daily Sharpe: 0.199
+2026-02-27 23:39:42,428 phase4_rl INFO   Annual Sharpe: 3.16
+2026-02-27 23:39:42,428 phase4_rl INFO   Avg hold: 0.4s
+2026-02-27 23:39:42,428 phase4_rl INFO 
+--- RL Action Distribution ---
+2026-02-27 23:39:42,428 phase4_rl INFO   HOLD: 1,879 (76.6%)
+2026-02-27 23:39:42,428 phase4_rl INFO   EXIT_BOTH: 573 (23.4%)
+2026-02-27 23:39:42,428 phase4_rl INFO   EXIT_LONG: 0 (0.0%)
+2026-02-27 23:39:42,428 phase4_rl INFO   EXIT_SHORT: 0 (0.0%)
+2026-02-27 23:39:42,428 phase4_rl INFO 
+Saved evaluation to results/straddle/phase4_evaluation.json
+2026-02-27 23:39:42,429 phase4_rl INFO ============================================================
+2026-02-27 23:39:42,429 phase4_rl INFO PHASE 4 GATE ASSESSMENT
+2026-02-27 23:39:42,429 phase4_rl INFO ============================================================
+2026-02-27 23:39:42,429 phase4_rl INFO   RL PF >= 1.2: 31.459 PASS
+2026-02-27 23:39:42,429 phase4_rl INFO   RL PF > Baseline PF: 31.459 vs 1.330 PASS
+2026-02-27 23:39:42,429 phase4_rl INFO   RL Sharpe > 0: 0.387 PASS
+2026-02-27 23:39:42,429 phase4_rl INFO   RL trades/day >= 5: 17.5 PASS
+2026-02-27 23:39:42,429 phase4_rl INFO   RL not degenerate: PASS
+2026-02-27 23:39:42,429 phase4_rl INFO 
+============================================================
+2026-02-27 23:39:42,429 phase4_rl INFO PHASE 4 GATE: PASS — RL improves on fixed brackets
+2026-02-27 23:39:42,429 phase4_rl INFO ============================================================
+2026-02-27 23:39:42,429 phase4_rl INFO 
+  PnL lift: 92258.1 ticks (+16776.5%)
+2026-02-27 23:39:42,429 phase4_rl INFO   PF lift: 30.128
+2026-02-27 23:39:42,429 phase4_rl INFO   Sharpe lift: 2.99
+2026-02-27 23:41:45,593 phase4_rl INFO Phase 4 RL — step=all, device=cuda
+2026-02-27 23:41:45,593 phase4_rl INFO State dim=60, Actions=4
+2026-02-27 23:41:45,593 phase4_rl INFO Loading pre-computed data...
+2026-02-27 23:41:47,527 phase4_rl INFO Common days: 85 (20251027..20260224)
+2026-02-27 23:41:47,527 phase4_rl INFO Train: 51 days (20251027..20260107)
+2026-02-27 23:41:47,527 phase4_rl INFO OOS:   34 days (20260108..20260224)
+2026-02-27 23:41:47,527 phase4_rl INFO ============================================================
+2026-02-27 23:41:47,527 phase4_rl INFO STEP 1: Collect Offline Trajectories
+2026-02-27 23:41:47,527 phase4_rl INFO ============================================================
+2026-02-27 23:41:55,348 phase4_rl INFO   Day 10/51: 20251107 — 84 trajectories, 735 transitions
+2026-02-27 23:42:03,738 phase4_rl INFO   Day 20/51: 20251121 — 76 trajectories, 665 transitions
+2026-02-27 23:42:13,053 phase4_rl INFO   Day 30/51: 20251205 — 48 trajectories, 420 transitions
+2026-02-27 23:42:20,570 phase4_rl INFO   Day 40/51: 20251219 — 48 trajectories, 420 transitions
+2026-02-27 23:42:28,142 phase4_rl INFO   Day 50/51: 20260106 — 72 trajectories, 630 transitions
+2026-02-27 23:42:28,915 phase4_rl INFO 
+Collection complete:
+2026-02-27 23:42:28,915 phase4_rl INFO   3608 trajectories, 31570 transitions
+2026-02-27 23:42:28,915 phase4_rl INFO   Skipped 0 days (missing data)
+2026-02-27 23:42:28,919 phase4_rl INFO   PnL stats: mean=-5.90 std=3.03 min=-77.75 max=-2.75
+2026-02-27 23:42:29,233 phase4_rl INFO   Saved to results/straddle/rl_trajectories.npz
+2026-02-27 23:42:29,246 phase4_rl INFO ============================================================
+2026-02-27 23:42:29,247 phase4_rl INFO STEP 2: Train Cal-QL Agent
+2026-02-27 23:42:29,247 phase4_rl INFO ============================================================
+2026-02-27 23:42:29,283 phase4_rl INFO Loaded 31570 transitions
+2026-02-27 23:42:29,283 phase4_rl INFO   State dim: 60
+2026-02-27 23:42:29,283 phase4_rl INFO   Action distribution: [29766  1804     0     0]
+2026-02-27 23:42:29,283 phase4_rl INFO   Reward stats: mean=-0.0674 std=0.2137
+2026-02-27 23:42:29,478 nq_straddle.calql INFO ReplayBuffer finalized: 31,570 transitions
+2026-02-27 23:42:30,121 phase4_rl INFO 
+Training Cal-QL: 50 epochs, batch=2048, device=cuda
+2026-02-27 23:42:30,620 nq_straddle.calql INFO   Epoch 5/50: td=0.1190 cql=0.3322 q1=0.069
+2026-02-27 23:42:30,820 nq_straddle.calql INFO   Epoch 10/50: td=0.1142 cql=0.3114 q1=0.092
+2026-02-27 23:42:31,018 nq_straddle.calql INFO   Epoch 15/50: td=0.1174 cql=0.3000 q1=0.121
+2026-02-27 23:42:31,211 nq_straddle.calql INFO   Epoch 20/50: td=0.1084 cql=0.2965 q1=0.135
+2026-02-27 23:42:31,406 nq_straddle.calql INFO   Epoch 25/50: td=0.1078 cql=0.2893 q1=0.145
+2026-02-27 23:42:31,600 nq_straddle.calql INFO   Epoch 30/50: td=0.0988 cql=0.2887 q1=0.142
+2026-02-27 23:42:31,795 nq_straddle.calql INFO   Epoch 35/50: td=0.0938 cql=0.2790 q1=0.135
+2026-02-27 23:42:31,992 nq_straddle.calql INFO   Epoch 40/50: td=0.0855 cql=0.2755 q1=0.125
+2026-02-27 23:42:32,281 nq_straddle.calql INFO   Epoch 45/50: td=0.0833 cql=0.2765 q1=0.124
+2026-02-27 23:42:32,594 nq_straddle.calql INFO   Epoch 50/50: td=0.0734 cql=0.2740 q1=0.106
+2026-02-27 23:42:32,594 phase4_rl INFO Training complete in 2.5s
+2026-02-27 23:42:32,594 phase4_rl INFO   Final: td=0.0734 cql=0.2740 q1=0.106 q2=0.112
+2026-02-27 23:42:32,603 phase4_rl INFO   Checkpoint saved: checkpoints/straddle_rl/calql_20260227_234232.pt
+2026-02-27 23:42:32,615 phase4_rl INFO ============================================================
+2026-02-27 23:42:32,615 phase4_rl INFO STEP 3: Evaluate RL vs Baseline on OOS
+2026-02-27 23:42:32,615 phase4_rl INFO ============================================================
+2026-02-27 23:42:32,629 phase4_rl INFO Loaded checkpoint: checkpoints/straddle_rl/calql_latest.pt
+2026-02-27 23:42:36,759 phase4_rl INFO   Day 5/34: 20260114 — RL: 21 trades, PnL=-112.8 | Baseline: 21 trades, PnL=-68.9
+2026-02-27 23:42:40,641 phase4_rl INFO   Day 10/34: 20260121 — RL: 21 trades, PnL=-126.8 | Baseline: 21 trades, PnL=-63.0
+2026-02-27 23:42:44,211 phase4_rl INFO   Day 15/34: 20260128 — RL: 17 trades, PnL=-80.8 | Baseline: 17 trades, PnL=-79.9
+2026-02-27 23:42:52,278 phase4_rl INFO   Day 20/34: 20260204 — RL: 21 trades, PnL=-197.8 | Baseline: 21 trades, PnL=-41.5
+2026-02-27 23:43:00,511 phase4_rl INFO   Day 25/34: 20260211 — RL: 19 trades, PnL=-132.2 | Baseline: 19 trades, PnL=-92.5
+2026-02-27 23:43:08,532 phase4_rl INFO   Day 30/34: 20260218 — RL: 18 trades, PnL=-96.5 | Baseline: 18 trades, PnL=-47.6
+2026-02-27 23:43:15,433 phase4_rl INFO 
+============================================================
+2026-02-27 23:43:15,433 phase4_rl INFO OOS RESULTS COMPARISON
+2026-02-27 23:43:15,433 phase4_rl INFO ============================================================
+2026-02-27 23:43:15,433 phase4_rl INFO 
+--- RL_CalQL ---
+2026-02-27 23:43:15,433 phase4_rl INFO   Trades: 596 (17.5/day)
+2026-02-27 23:43:15,433 phase4_rl INFO   Total PnL: -3638.0 ticks
+2026-02-27 23:43:15,433 phase4_rl INFO   Avg PnL: -6.104 ticks
+2026-02-27 23:43:15,433 phase4_rl INFO   Win rate: 0.0%
+2026-02-27 23:43:15,433 phase4_rl INFO   Profit Factor: 0.000
+2026-02-27 23:43:15,433 phase4_rl INFO   Daily Sharpe: -3.623
+2026-02-27 23:43:15,433 phase4_rl INFO   Annual Sharpe: -57.52
+2026-02-27 23:43:15,433 phase4_rl INFO   Avg hold: 60.0s
+2026-02-27 23:43:15,433 phase4_rl INFO 
+--- Fixed_Bracket ---
+2026-02-27 23:43:15,433 phase4_rl INFO   Trades: 596 (17.5/day)
+2026-02-27 23:43:15,433 phase4_rl INFO   Total PnL: -1454.4 ticks
+2026-02-27 23:43:15,433 phase4_rl INFO   Avg PnL: -2.440 ticks
+2026-02-27 23:43:15,433 phase4_rl INFO   Win rate: 22.0%
+2026-02-27 23:43:15,433 phase4_rl INFO   Profit Factor: 0.314
+2026-02-27 23:43:15,433 phase4_rl INFO   Daily Sharpe: -1.822
+2026-02-27 23:43:15,433 phase4_rl INFO   Annual Sharpe: -28.92
+2026-02-27 23:43:15,433 phase4_rl INFO   Avg hold: 0.5s
+2026-02-27 23:43:15,433 phase4_rl INFO 
+--- RL Action Distribution ---
+2026-02-27 23:43:15,433 phase4_rl INFO   HOLD: 7,152 (100.0%)
+2026-02-27 23:43:15,433 phase4_rl INFO   EXIT_BOTH: 0 (0.0%)
+2026-02-27 23:43:15,434 phase4_rl INFO   EXIT_LONG: 0 (0.0%)
+2026-02-27 23:43:15,434 phase4_rl INFO   EXIT_SHORT: 0 (0.0%)
+2026-02-27 23:43:15,434 phase4_rl INFO 
+Saved evaluation to results/straddle/phase4_evaluation.json
+2026-02-27 23:43:15,435 phase4_rl INFO ============================================================
+2026-02-27 23:43:15,435 phase4_rl INFO PHASE 4 GATE ASSESSMENT
+2026-02-27 23:43:15,435 phase4_rl INFO ============================================================
+2026-02-27 23:43:15,435 phase4_rl INFO   RL PF >= 1.2: 0.000 FAIL
+2026-02-27 23:43:15,435 phase4_rl INFO   RL PF > Baseline PF: 0.000 vs 0.314 FAIL
+2026-02-27 23:43:15,435 phase4_rl INFO   RL Sharpe > 0: -3.623 FAIL
+2026-02-27 23:43:15,435 phase4_rl INFO   RL trades/day >= 5: 17.5 PASS
+2026-02-27 23:43:15,435 phase4_rl INFO   WARNING: RL holds too long (> 55s avg hold)
+2026-02-27 23:43:15,435 phase4_rl INFO   RL not degenerate: FAIL
+2026-02-27 23:43:15,435 phase4_rl INFO 
+============================================================
+2026-02-27 23:43:15,435 phase4_rl INFO PHASE 4 GATE: FAIL — RL does not meet minimum criteria
+2026-02-27 23:43:15,435 phase4_rl INFO   Recommendation: deploy Phase 3 fixed bracket system
+2026-02-27 23:43:15,435 phase4_rl INFO ============================================================
+2026-02-27 23:43:15,435 phase4_rl INFO 
+  PnL lift: -2183.6 ticks (-150.1%)
+2026-02-27 23:43:15,435 phase4_rl INFO   PF lift: -0.314
+2026-02-27 23:43:15,435 phase4_rl INFO   Sharpe lift: -28.59
+2026-02-27 23:47:58,857 phase4_rl INFO Phase 4 RL — step=all, device=cuda
+2026-02-27 23:47:58,857 phase4_rl INFO State dim=60, Actions=4
+2026-02-27 23:47:58,857 phase4_rl INFO Loading pre-computed data...
+2026-02-27 23:48:01,179 phase4_rl INFO Common days: 85 (20251027..20260224)
+2026-02-27 23:48:01,179 phase4_rl INFO Train: 51 days (20251027..20260107)
+2026-02-27 23:48:01,179 phase4_rl INFO OOS:   34 days (20260108..20260224)
+2026-02-27 23:48:01,179 phase4_rl INFO ============================================================
+2026-02-27 23:48:01,179 phase4_rl INFO STEP 1: Collect Offline Trajectories
+2026-02-27 23:48:01,179 phase4_rl INFO ============================================================
+2026-02-27 23:48:09,536 phase4_rl INFO   Day 10/51: 20251107 — 168 trajectories, 1423 transitions
+2026-02-27 23:48:17,599 phase4_rl INFO   Day 20/51: 20251121 — 152 trajectories, 1256 transitions
+2026-02-27 23:48:25,531 phase4_rl INFO   Day 30/51: 20251205 — 96 trajectories, 819 transitions
+2026-02-27 23:48:33,655 phase4_rl INFO   Day 40/51: 20251219 — 96 trajectories, 836 transitions
+2026-02-27 23:48:40,757 phase4_rl INFO   Day 50/51: 20260106 — 144 trajectories, 1199 transitions
+2026-02-27 23:48:41,512 phase4_rl INFO 
+Collection complete:
+2026-02-27 23:48:41,512 phase4_rl INFO   7216 trajectories, 61867 transitions
+2026-02-27 23:48:41,513 phase4_rl INFO   Skipped 0 days (missing data)
+2026-02-27 23:48:41,519 phase4_rl INFO   PnL stats: mean=-1.71 std=23.66 min=-271.50 max=199.00
+2026-02-27 23:48:42,030 phase4_rl INFO   Saved to results/straddle/rl_trajectories.npz
+2026-02-27 23:48:42,046 phase4_rl INFO ============================================================
+2026-02-27 23:48:42,046 phase4_rl INFO STEP 2: Train Cal-QL Agent
+2026-02-27 23:48:42,046 phase4_rl INFO ============================================================
+2026-02-27 23:48:42,104 phase4_rl INFO Loaded 61867 transitions
+2026-02-27 23:48:42,104 phase4_rl INFO   State dim: 60
+2026-02-27 23:48:42,105 phase4_rl INFO   Action distribution: [54495  1804  2798  2770]
+2026-02-27 23:48:42,105 phase4_rl INFO   Reward stats: mean=-0.0199 std=1.4452
+2026-02-27 23:48:42,604 nq_straddle.calql INFO ReplayBuffer finalized: 61,867 transitions
+2026-02-27 23:48:43,334 phase4_rl INFO 
+Training Cal-QL: 50 epochs, batch=2048, device=cuda
+2026-02-27 23:48:44,923 nq_straddle.calql INFO   Epoch 5/50: td=2.5603 cql=0.9203 q1=0.179
+2026-02-27 23:48:46,379 nq_straddle.calql INFO   Epoch 10/50: td=2.3052 cql=0.7665 q1=0.313
+2026-02-27 23:48:47,941 nq_straddle.calql INFO   Epoch 15/50: td=2.3338 cql=0.6614 q1=0.353
+2026-02-27 23:48:49,517 nq_straddle.calql INFO   Epoch 20/50: td=2.0040 cql=0.6085 q1=0.324
+2026-02-27 23:48:51,069 nq_straddle.calql INFO   Epoch 25/50: td=1.5529 cql=0.5834 q1=0.298
+2026-02-27 23:48:52,638 nq_straddle.calql INFO   Epoch 30/50: td=1.4266 cql=0.5639 q1=0.234
+2026-02-27 23:48:54,083 nq_straddle.calql INFO   Epoch 35/50: td=1.2592 cql=0.5475 q1=0.145
+2026-02-27 23:48:55,752 nq_straddle.calql INFO   Epoch 40/50: td=1.2098 cql=0.5287 q1=0.065
+2026-02-27 23:48:57,386 nq_straddle.calql INFO   Epoch 45/50: td=1.1049 cql=0.5123 q1=-0.038
+2026-02-27 23:48:59,165 nq_straddle.calql INFO   Epoch 50/50: td=1.1031 cql=0.5130 q1=-0.153
+2026-02-27 23:48:59,165 phase4_rl INFO Training complete in 15.8s
+2026-02-27 23:48:59,165 phase4_rl INFO   Final: td=1.1031 cql=0.5130 q1=-0.153 q2=-0.152
+2026-02-27 23:48:59,174 phase4_rl INFO   Checkpoint saved: checkpoints/straddle_rl/calql_20260227_234859.pt
+2026-02-27 23:48:59,184 phase4_rl INFO ============================================================
+2026-02-27 23:48:59,185 phase4_rl INFO STEP 3: Evaluate RL vs Baseline on OOS
+2026-02-27 23:48:59,185 phase4_rl INFO ============================================================
+2026-02-27 23:48:59,344 phase4_rl INFO Loaded checkpoint: checkpoints/straddle_rl/calql_latest.pt
+2026-02-27 23:49:08,732 phase4_rl INFO   Day 5/34: 20260114 — RL: 21 trades, PnL=-365.0 | Baseline: 21 trades, PnL=-38.7
+2026-02-27 23:49:17,240 phase4_rl INFO   Day 10/34: 20260121 — RL: 21 trades, PnL=190.0 | Baseline: 21 trades, PnL=-0.4
+2026-02-27 23:49:25,225 phase4_rl INFO   Day 15/34: 20260128 — RL: 17 trades, PnL=-9.0 | Baseline: 17 trades, PnL=19.3
+2026-02-27 23:49:33,507 phase4_rl INFO   Day 20/34: 20260204 — RL: 21 trades, PnL=240.0 | Baseline: 21 trades, PnL=47.0
+2026-02-27 23:49:42,034 phase4_rl INFO   Day 25/34: 20260211 — RL: 19 trades, PnL=15.5 | Baseline: 19 trades, PnL=17.5
+2026-02-27 23:49:50,281 phase4_rl INFO   Day 30/34: 20260218 — RL: 18 trades, PnL=26.0 | Baseline: 18 trades, PnL=4.3
+2026-02-27 23:49:57,170 phase4_rl INFO 
+============================================================
+2026-02-27 23:49:57,170 phase4_rl INFO OOS RESULTS COMPARISON
+2026-02-27 23:49:57,170 phase4_rl INFO ============================================================
+2026-02-27 23:49:57,170 phase4_rl INFO 
+--- RL_CalQL ---
+2026-02-27 23:49:57,170 phase4_rl INFO   Trades: 596 (17.5/day)
+2026-02-27 23:49:57,170 phase4_rl INFO   Total PnL: -26.5 ticks
+2026-02-27 23:49:57,170 phase4_rl INFO   Avg PnL: -0.044 ticks
+2026-02-27 23:49:57,170 phase4_rl INFO   Win rate: 24.7%
+2026-02-27 23:49:57,170 phase4_rl INFO   Profit Factor: 0.995
+2026-02-27 23:49:57,170 phase4_rl INFO   Daily Sharpe: -0.005
+2026-02-27 23:49:57,170 phase4_rl INFO   Annual Sharpe: -0.08
+2026-02-27 23:49:57,170 phase4_rl INFO   Avg hold: 55.6s
+2026-02-27 23:49:57,171 phase4_rl INFO 
+--- Fixed_Bracket ---
+2026-02-27 23:49:57,171 phase4_rl INFO   Trades: 596 (17.5/day)
+2026-02-27 23:49:57,171 phase4_rl INFO   Total PnL: 537.4 ticks
+2026-02-27 23:49:57,171 phase4_rl INFO   Avg PnL: 0.902 ticks
+2026-02-27 23:49:57,171 phase4_rl INFO   Win rate: 55.5%
+2026-02-27 23:49:57,171 phase4_rl INFO   Profit Factor: 1.380
+2026-02-27 23:49:57,171 phase4_rl INFO   Daily Sharpe: 0.506
+2026-02-27 23:49:57,171 phase4_rl INFO   Annual Sharpe: 8.04
+2026-02-27 23:49:57,171 phase4_rl INFO   Avg hold: 3.0s
+2026-02-27 23:49:57,171 phase4_rl INFO 
+--- RL Action Distribution ---
+2026-02-27 23:49:57,171 phase4_rl INFO   HOLD: 6,259 (94.5%)
+2026-02-27 23:49:57,171 phase4_rl INFO   EXIT_BOTH: 0 (0.0%)
+2026-02-27 23:49:57,171 phase4_rl INFO   EXIT_LONG: 184 (2.8%)
+2026-02-27 23:49:57,171 phase4_rl INFO   EXIT_SHORT: 180 (2.7%)
+2026-02-27 23:49:57,174 phase4_rl INFO 
+Saved evaluation to results/straddle/phase4_evaluation.json
+2026-02-27 23:49:57,174 phase4_rl INFO ============================================================
+2026-02-27 23:49:57,174 phase4_rl INFO PHASE 4 GATE ASSESSMENT
+2026-02-27 23:49:57,174 phase4_rl INFO ============================================================
+2026-02-27 23:49:57,175 phase4_rl INFO   RL PF >= 1.2: 0.995 FAIL
+2026-02-27 23:49:57,175 phase4_rl INFO   RL PF > Baseline PF: 0.995 vs 1.380 FAIL
+2026-02-27 23:49:57,175 phase4_rl INFO   RL Sharpe > 0: -0.005 FAIL
+2026-02-27 23:49:57,175 phase4_rl INFO   RL trades/day >= 5: 17.5 PASS
+2026-02-27 23:49:57,175 phase4_rl INFO   WARNING: RL holds too long (> 55s avg hold)
+2026-02-27 23:49:57,175 phase4_rl INFO   RL not degenerate: FAIL
+2026-02-27 23:49:57,175 phase4_rl INFO 
+============================================================
+2026-02-27 23:49:57,175 phase4_rl INFO PHASE 4 GATE: FAIL — RL does not meet minimum criteria
+2026-02-27 23:49:57,175 phase4_rl INFO   Recommendation: deploy Phase 3 fixed bracket system
+2026-02-27 23:49:57,175 phase4_rl INFO ============================================================
+2026-02-27 23:49:57,175 phase4_rl INFO 
+  PnL lift: -563.9 ticks (-104.9%)
+2026-02-27 23:49:57,175 phase4_rl INFO   PF lift: -0.385
+2026-02-27 23:49:57,175 phase4_rl INFO   Sharpe lift: -8.12
+2026-02-27 23:51:16,655 phase4_rl INFO Phase 4 RL — step=all, device=cuda
+2026-02-27 23:51:16,655 phase4_rl INFO State dim=60, Actions=4
+2026-02-27 23:51:16,656 phase4_rl INFO Loading pre-computed data...
+2026-02-27 23:51:18,758 phase4_rl INFO Common days: 85 (20251027..20260224)
+2026-02-27 23:51:18,759 phase4_rl INFO Train: 51 days (20251027..20260107)
+2026-02-27 23:51:18,759 phase4_rl INFO OOS:   34 days (20260108..20260224)
+2026-02-27 23:51:18,759 phase4_rl INFO ============================================================
+2026-02-27 23:51:18,759 phase4_rl INFO STEP 1: Collect Offline Trajectories
+2026-02-27 23:51:18,759 phase4_rl INFO ============================================================
+2026-02-27 23:51:27,427 phase4_rl INFO   Day 10/51: 20251107 — 252 trajectories, 1769 transitions
+2026-02-27 23:51:36,352 phase4_rl INFO   Day 20/51: 20251121 — 228 trajectories, 1509 transitions
+2026-02-27 23:51:44,199 phase4_rl INFO   Day 30/51: 20251205 — 144 trajectories, 1007 transitions
+2026-02-27 23:51:52,708 phase4_rl INFO   Day 40/51: 20251219 — 144 trajectories, 1013 transitions
+2026-02-27 23:52:01,239 phase4_rl INFO   Day 50/51: 20260106 — 216 trajectories, 1457 transitions
+2026-02-27 23:52:02,081 phase4_rl INFO 
+Collection complete:
+2026-02-27 23:52:02,081 phase4_rl INFO   10824 trajectories, 76516 transitions
+2026-02-27 23:52:02,081 phase4_rl INFO   Skipped 0 days (missing data)
+2026-02-27 23:52:02,089 phase4_rl INFO   PnL stats: mean=-1.18 std=25.08 min=-271.50 max=199.00
+2026-02-27 23:52:02,777 phase4_rl INFO   Saved to results/straddle/rl_trajectories.npz
+2026-02-27 23:52:02,801 phase4_rl INFO ============================================================
+2026-02-27 23:52:02,801 phase4_rl INFO STEP 2: Train Cal-QL Agent
+2026-02-27 23:52:02,801 phase4_rl INFO ============================================================
+2026-02-27 23:52:02,888 phase4_rl INFO Loaded 76516 transitions
+2026-02-27 23:52:02,888 phase4_rl INFO   State dim: 60
+2026-02-27 23:52:02,888 phase4_rl INFO   Action distribution: [62452  2882  5602  5580]
+2026-02-27 23:52:02,889 phase4_rl INFO   Reward stats: mean=-0.0167 std=1.6683
+2026-02-27 23:52:03,435 nq_straddle.calql INFO ReplayBuffer finalized: 76,516 transitions
+2026-02-27 23:52:04,283 phase4_rl INFO 
+Training Cal-QL: 200 epochs, batch=2048, device=cuda
+2026-02-27 23:52:06,602 nq_straddle.calql INFO   Epoch 5/200: td=2.6299 cql=1.0022 q1=0.110
+2026-02-27 23:52:08,546 nq_straddle.calql INFO   Epoch 10/200: td=2.4835 cql=0.8585 q1=0.232
+2026-02-27 23:52:10,480 nq_straddle.calql INFO   Epoch 15/200: td=2.1790 cql=0.7942 q1=0.282
+2026-02-27 23:52:12,419 nq_straddle.calql INFO   Epoch 20/200: td=1.8563 cql=0.7558 q1=0.276
+2026-02-27 23:52:14,357 nq_straddle.calql INFO   Epoch 25/200: td=1.6495 cql=0.7345 q1=0.222
+2026-02-27 23:52:16,307 nq_straddle.calql INFO   Epoch 30/200: td=1.4509 cql=0.7128 q1=0.170
+2026-02-27 23:52:18,260 nq_straddle.calql INFO   Epoch 35/200: td=1.4135 cql=0.6892 q1=0.066
+2026-02-27 23:52:20,187 nq_straddle.calql INFO   Epoch 40/200: td=1.3354 cql=0.6759 q1=-0.051
+2026-02-27 23:52:22,125 nq_straddle.calql INFO   Epoch 45/200: td=1.3273 cql=0.6672 q1=-0.165
+2026-02-27 23:52:23,720 nq_straddle.calql INFO   Epoch 50/200: td=1.3718 cql=0.6586 q1=-0.302
+2026-02-27 23:52:25,701 nq_straddle.calql INFO   Epoch 55/200: td=1.4017 cql=0.6536 q1=-0.377
+2026-02-27 23:52:27,622 nq_straddle.calql INFO   Epoch 60/200: td=1.4371 cql=0.6473 q1=-0.498
+2026-02-27 23:52:29,548 nq_straddle.calql INFO   Epoch 65/200: td=1.4917 cql=0.6434 q1=-0.595
+2026-02-27 23:52:31,499 nq_straddle.calql INFO   Epoch 70/200: td=1.5099 cql=0.6442 q1=-0.687
+2026-02-27 23:52:33,445 nq_straddle.calql INFO   Epoch 75/200: td=1.5245 cql=0.6479 q1=-0.736
+2026-02-27 23:52:35,394 nq_straddle.calql INFO   Epoch 80/200: td=1.5864 cql=0.6406 q1=-0.816
+2026-02-27 23:52:37,342 nq_straddle.calql INFO   Epoch 85/200: td=1.6059 cql=0.6370 q1=-0.857
+2026-02-27 23:52:39,293 nq_straddle.calql INFO   Epoch 90/200: td=1.5907 cql=0.6418 q1=-0.921
+2026-02-27 23:52:41,234 nq_straddle.calql INFO   Epoch 95/200: td=1.5726 cql=0.6370 q1=-0.965
+2026-02-27 23:52:43,128 nq_straddle.calql INFO   Epoch 100/200: td=1.5972 cql=0.6353 q1=-0.997
+2026-02-27 23:52:45,067 nq_straddle.calql INFO   Epoch 105/200: td=1.5987 cql=0.6424 q1=-1.035
+2026-02-27 23:52:47,026 nq_straddle.calql INFO   Epoch 110/200: td=1.5623 cql=0.6416 q1=-1.043
+2026-02-27 23:52:48,982 nq_straddle.calql INFO   Epoch 115/200: td=1.5416 cql=0.6324 q1=-1.083
+2026-02-27 23:52:50,919 nq_straddle.calql INFO   Epoch 120/200: td=1.5251 cql=0.6338 q1=-1.116
+2026-02-27 23:52:52,508 nq_straddle.calql INFO   Epoch 125/200: td=1.5164 cql=0.6341 q1=-1.110
+2026-02-27 23:52:54,425 nq_straddle.calql INFO   Epoch 130/200: td=1.4963 cql=0.6322 q1=-1.118
+2026-02-27 23:52:56,356 nq_straddle.calql INFO   Epoch 135/200: td=1.5209 cql=0.6338 q1=-1.136
+2026-02-27 23:52:58,294 nq_straddle.calql INFO   Epoch 140/200: td=1.4874 cql=0.6307 q1=-1.124
+2026-02-27 23:53:00,225 nq_straddle.calql INFO   Epoch 145/200: td=1.4633 cql=0.6324 q1=-1.164
+2026-02-27 23:53:02,148 nq_straddle.calql INFO   Epoch 150/200: td=1.4563 cql=0.6303 q1=-1.155
+2026-02-27 23:53:04,072 nq_straddle.calql INFO   Epoch 155/200: td=1.4787 cql=0.6270 q1=-1.197
+2026-02-27 23:53:05,986 nq_straddle.calql INFO   Epoch 160/200: td=1.4057 cql=0.6251 q1=-1.157
+2026-02-27 23:53:07,961 nq_straddle.calql INFO   Epoch 165/200: td=1.4784 cql=0.6284 q1=-1.196
+2026-02-27 23:53:09,903 nq_straddle.calql INFO   Epoch 170/200: td=1.3909 cql=0.6264 q1=-1.203
+2026-02-27 23:53:11,847 nq_straddle.calql INFO   Epoch 175/200: td=1.4140 cql=0.6239 q1=-1.207
+2026-02-27 23:53:13,801 nq_straddle.calql INFO   Epoch 180/200: td=1.4018 cql=0.6221 q1=-1.218
+2026-02-27 23:53:15,734 nq_straddle.calql INFO   Epoch 185/200: td=1.3902 cql=0.6176 q1=-1.218
+2026-02-27 23:53:17,697 nq_straddle.calql INFO   Epoch 190/200: td=1.3552 cql=0.6150 q1=-1.214
+2026-02-27 23:53:19,519 nq_straddle.calql INFO   Epoch 195/200: td=1.3618 cql=0.6208 q1=-1.216
+2026-02-27 23:53:21,385 nq_straddle.calql INFO   Epoch 200/200: td=1.3331 cql=0.6248 q1=-1.234
+2026-02-27 23:53:21,385 phase4_rl INFO Training complete in 77.1s
+2026-02-27 23:53:21,385 phase4_rl INFO   Final: td=1.3331 cql=0.6248 q1=-1.234 q2=-1.243
+2026-02-27 23:53:21,396 phase4_rl INFO   Checkpoint saved: checkpoints/straddle_rl/calql_20260227_235321.pt
+2026-02-27 23:53:21,414 phase4_rl INFO ============================================================
+2026-02-27 23:53:21,414 phase4_rl INFO STEP 3: Evaluate RL vs Baseline on OOS
+2026-02-27 23:53:21,414 phase4_rl INFO ============================================================
+2026-02-27 23:53:21,592 phase4_rl INFO Loaded checkpoint: checkpoints/straddle_rl/calql_latest.pt
+2026-02-27 23:53:29,251 phase4_rl INFO   Day 5/34: 20260114 — RL: 21 trades, PnL=-114.0 | Baseline: 21 trades, PnL=-38.7
+2026-02-27 23:53:36,439 phase4_rl INFO   Day 10/34: 20260121 — RL: 21 trades, PnL=43.0 | Baseline: 21 trades, PnL=-0.4
+2026-02-27 23:53:43,214 phase4_rl INFO   Day 15/34: 20260128 — RL: 17 trades, PnL=6.0 | Baseline: 17 trades, PnL=19.3
+2026-02-27 23:53:47,391 phase4_rl INFO   Day 20/34: 20260204 — RL: 21 trades, PnL=-83.0 | Baseline: 21 trades, PnL=47.0
+2026-02-27 23:53:52,087 phase4_rl INFO   Day 25/34: 20260211 — RL: 19 trades, PnL=-28.0 | Baseline: 19 trades, PnL=17.5
+2026-02-27 23:53:56,215 phase4_rl INFO   Day 30/34: 20260218 — RL: 18 trades, PnL=110.5 | Baseline: 18 trades, PnL=4.3
+2026-02-27 23:53:59,711 phase4_rl INFO 
+============================================================
+2026-02-27 23:53:59,711 phase4_rl INFO OOS RESULTS COMPARISON
+2026-02-27 23:53:59,711 phase4_rl INFO ============================================================
+2026-02-27 23:53:59,711 phase4_rl INFO 
+--- RL_CalQL ---
+2026-02-27 23:53:59,711 phase4_rl INFO   Trades: 596 (17.5/day)
+2026-02-27 23:53:59,711 phase4_rl INFO   Total PnL: -785.5 ticks
+2026-02-27 23:53:59,711 phase4_rl INFO   Avg PnL: -1.318 ticks
+2026-02-27 23:53:59,711 phase4_rl INFO   Win rate: 19.0%
+2026-02-27 23:53:59,711 phase4_rl INFO   Profit Factor: 0.725
+2026-02-27 23:53:59,711 phase4_rl INFO   Daily Sharpe: -0.324
+2026-02-27 23:53:59,711 phase4_rl INFO   Annual Sharpe: -5.15
+2026-02-27 23:53:59,711 phase4_rl INFO   Avg hold: 36.9s
+2026-02-27 23:53:59,711 phase4_rl INFO 
+--- Fixed_Bracket ---
+2026-02-27 23:53:59,711 phase4_rl INFO   Trades: 596 (17.5/day)
+2026-02-27 23:53:59,711 phase4_rl INFO   Total PnL: 537.4 ticks
+2026-02-27 23:53:59,711 phase4_rl INFO   Avg PnL: 0.902 ticks
+2026-02-27 23:53:59,711 phase4_rl INFO   Win rate: 55.5%
+2026-02-27 23:53:59,711 phase4_rl INFO   Profit Factor: 1.380
+2026-02-27 23:53:59,711 phase4_rl INFO   Daily Sharpe: 0.506
+2026-02-27 23:53:59,711 phase4_rl INFO   Annual Sharpe: 8.04
+2026-02-27 23:53:59,711 phase4_rl INFO   Avg hold: 3.0s
+2026-02-27 23:53:59,712 phase4_rl INFO 
+--- RL Action Distribution ---
+2026-02-27 23:53:59,712 phase4_rl INFO   HOLD: 3,832 (87.1%)
+2026-02-27 23:53:59,712 phase4_rl INFO   EXIT_BOTH: 164 (3.7%)
+2026-02-27 23:53:59,712 phase4_rl INFO   EXIT_LONG: 193 (4.4%)
+2026-02-27 23:53:59,712 phase4_rl INFO   EXIT_SHORT: 211 (4.8%)
+2026-02-27 23:53:59,712 phase4_rl INFO 
+Saved evaluation to results/straddle/phase4_evaluation.json
+2026-02-27 23:53:59,713 phase4_rl INFO ============================================================
+2026-02-27 23:53:59,713 phase4_rl INFO PHASE 4 GATE ASSESSMENT
+2026-02-27 23:53:59,713 phase4_rl INFO ============================================================
+2026-02-27 23:53:59,713 phase4_rl INFO   RL PF >= 1.2: 0.725 FAIL
+2026-02-27 23:53:59,713 phase4_rl INFO   RL PF > Baseline PF: 0.725 vs 1.380 FAIL
+2026-02-27 23:53:59,713 phase4_rl INFO   RL Sharpe > 0: -0.324 FAIL
+2026-02-27 23:53:59,713 phase4_rl INFO   RL trades/day >= 5: 17.5 PASS
+2026-02-27 23:53:59,714 phase4_rl INFO   RL not degenerate: PASS
+2026-02-27 23:53:59,714 phase4_rl INFO 
+============================================================
+2026-02-27 23:53:59,714 phase4_rl INFO PHASE 4 GATE: FAIL — RL does not meet minimum criteria
+2026-02-27 23:53:59,714 phase4_rl INFO   Recommendation: deploy Phase 3 fixed bracket system
+2026-02-27 23:53:59,714 phase4_rl INFO ============================================================
+2026-02-27 23:53:59,714 phase4_rl INFO 
+  PnL lift: -1322.9 ticks (-246.2%)
+2026-02-27 23:53:59,714 phase4_rl INFO   PF lift: -0.655
+2026-02-27 23:53:59,714 phase4_rl INFO   Sharpe lift: -13.19

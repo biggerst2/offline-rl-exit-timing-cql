@@ -1,0 +1,26 @@
+# data and model artefacts (never committed)
+data/
+*.parquet
+*.npz
+*.npy
+*.dbn
+*.zst
+*.csv
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.pkl
+*.joblib
+*.zip
+checkpoints/
+nq_ts_rl_work/
+# caches and environments
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+*.env
